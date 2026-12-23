@@ -1,0 +1,81 @@
+{
+  "name": "spreadsheet-core",
+  "version": "1.0.0",
+  "description": "Headless spreadsheet engine: formula lexer, parser and evaluator, dependency graph with cycle detection, an invertible operation log, and CSV, XLSX and .xwbk import/export.",
+  "keywords": [
+    "spreadsheet",
+    "formula-engine",
+    "formula-parser",
+    "dependency-graph",
+    "operation-log",
+    "undo-redo",
+    "xlsx",
+    "csv"
+  ],
+  "license": "BUSL-1.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chrpeq/spreadsheet-core"
+  },
+  "homepage": "https://rpeq.com.au/ai-system/spreadsheet-core",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./csv": {
+      "types": "./dist/csv.d.ts",
+      "default": "./dist/csv.js"
+    },
+    "./xlsx": {
+      "types": "./dist/xlsx.d.ts",
+      "default": "./dist/xlsx.js"
+    },
+    "./xwbk": {
+      "types": "./dist/xwbk.d.ts",
+      "default": "./dist/xwbk.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "pnpm run typecheck && pnpm run format:check",
+    "example": "pnpm run build && node examples/quickstart.mjs"
+  },
+  "peerDependencies": {
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.1"
+  },
+  "peerDependenciesMeta": {
+    "exceljs": {
+      "optional": true
+    },
+    "jszip": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "exceljs": "4.4.0",
+    "jszip": "3.10.2",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}
